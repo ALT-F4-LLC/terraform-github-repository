@@ -7,6 +7,7 @@ resource "github_team_repository" "self" {
 }
 
 resource "github_repository" "self" {
+  archived               = var.archived
   allow_auto_merge       = var.allow_auto_merge
   allow_merge_commit     = var.allow_merge_commit
   allow_rebase_merge     = var.allow_rebase_merge
