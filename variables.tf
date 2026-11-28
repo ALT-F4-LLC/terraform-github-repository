@@ -22,6 +22,12 @@ variable "allow_squash_merge" {
   type        = bool
 }
 
+variable "archived" {
+  default     = false
+  description = "Whether the repository is archived"
+  type        = bool
+}
+
 variable "description" {
   description = "The description of the repository"
   type        = string
