@@ -62,7 +62,7 @@ resource "github_branch_protection" "self" {
 
   required_pull_request_reviews {
     dismiss_stale_reviews           = var.dismiss_stale_reviews
-    pull_request_bypassers          = coalesce(var.pull_request_bypassers, [])
+    pull_request_bypassers          = length(coalesce(var.pull_request_bypassers, [])) > 0 ? var.pull_request_bypassers : null
     required_approving_review_count = var.required_approving_review_count
   }
 

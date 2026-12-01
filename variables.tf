@@ -135,13 +135,13 @@ variable "pages_path" {
 
 variable "pull_request_bypassers" {
   default     = []
-  description = "Users and teams allowed to bypass pull request requirements on the protected branch"
+  description = "Users (e.g. `/username`) and teams (e.g. `organization/team`) allowed to bypass pull request requirements on the protected branch"
   type        = list(string)
 }
 
 variable "push_allowances" {
   default     = []
-  description = "Users and teams allowed to push to the protected branch; actors need write access, and organization/repository admins and users with the Maintain role may still push"
+  description = "Users (e.g. `/username`) and teams (e.g. `organization/team`) allowed to push to the protected branch; actors need write access, and organization/repository admins and users with the Maintain role may still push"
   type        = list(string)
 }
 
