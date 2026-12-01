@@ -133,6 +133,18 @@ variable "pages_path" {
   type        = string
 }
 
+variable "pull_request_bypassers" {
+  default     = []
+  description = "Users and teams allowed to bypass pull request requirements on the protected branch"
+  type        = list(string)
+}
+
+variable "push_allowances" {
+  default     = []
+  description = "Users and teams allowed to push to the protected branch; actors need write access, and organization/repository admins and users with the Maintain role may still push"
+  type        = list(string)
+}
+
 variable "required_approving_review_count" {
   default     = 0
   description = "The number of approving reviews required to change code"

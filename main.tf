@@ -62,7 +62,16 @@ resource "github_branch_protection" "self" {
 
   required_pull_request_reviews {
     dismiss_stale_reviews           = var.dismiss_stale_reviews
+    pull_request_bypassers          = coalesce(var.pull_request_bypassers, [])
     required_approving_review_count = var.required_approving_review_count
+  }
+
+  dynamic "restrict_pushes" {
+    for_each = length(coalesce(var.push_allowances, [])) > 0 ? [coalesce(var.push_allowances, [])] : []
+
+    content {
+      push_allowances = restrict_pushes.value
+    }
   }
 }
 

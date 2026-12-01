@@ -67,6 +67,8 @@ No modules.
 | <a name="input_pages_build_type"></a> [pages\_build\_type](#input\_pages\_build\_type) | The build type of the GitHub Pages | `string` | `"workflow"` | no |
 | <a name="input_pages_cname"></a> [pages\_cname](#input\_pages\_cname) | The custom domain of the GitHub Pages | `string` | `null` | no |
 | <a name="input_pages_path"></a> [pages\_path](#input\_pages\_path) | The path to the GitHub Pages content | `string` | `null` | no |
+| <a name="input_pull_request_bypassers"></a> [pull\_request\_bypassers](#input\_pull\_request\_bypassers) | Users and teams allowed to bypass pull request requirements on the protected branch | `list(string)` | `[]` | no |
+| <a name="input_push_allowances"></a> [push\_allowances](#input\_push\_allowances) | Users and teams allowed to push to the protected branch; actors need write access, and organization/repository admins and users with the Maintain role may still push | `list(string)` | `[]` | no |
 | <a name="input_required_approving_review_count"></a> [required\_approving\_review\_count](#input\_required\_approving\_review\_count) | The number of approving reviews required to change code | `number` | `0` | no |
 | <a name="input_required_status_checks_contexts"></a> [required\_status\_checks\_contexts](#input\_required\_status\_checks\_contexts) | The list of status checks to require in order to merge into this branch | `list(string)` | `[]` | no |
 | <a name="input_teams"></a> [teams](#input\_teams) | The team ids to grant access to, and their permission levels | `map(string)` | `{}` | no |
