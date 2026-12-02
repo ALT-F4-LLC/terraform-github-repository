@@ -44,7 +44,8 @@ resource "github_repository" "self" {
 }
 
 resource "github_branch_protection" "self" {
-  count = try(var.has_branch_protection ? 1 : 0, 1)
+  count      = try(var.has_branch_protection ? 1 : 0, 1)
+  depends_on = [github_team_repository.self]
 
   allows_deletions                = false
   allows_force_pushes             = false
@@ -62,7 +63,16 @@ resource "github_branch_protection" "self" {
 
   required_pull_request_reviews {
     dismiss_stale_reviews           = var.dismiss_stale_reviews
+    pull_request_bypassers          = length(coalesce(var.pull_request_bypassers, [])) > 0 ? var.pull_request_bypassers : null
     required_approving_review_count = var.required_approving_review_count
+  }
+
+  dynamic "restrict_pushes" {
+    for_each = length(coalesce(var.push_allowances, [])) > 0 ? [coalesce(var.push_allowances, [])] : []
+
+    content {
+      push_allowances = restrict_pushes.value
+    }
   }
 }
 

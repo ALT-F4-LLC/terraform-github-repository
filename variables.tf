@@ -133,6 +133,18 @@ variable "pages_path" {
   type        = string
 }
 
+variable "pull_request_bypassers" {
+  default     = []
+  description = "Users (e.g. `/username`) and teams (e.g. `organization/team`) allowed to bypass pull request requirements on the protected branch; GitHub supports bypass lists only for organization-owned repositories"
+  type        = list(string)
+}
+
+variable "push_allowances" {
+  default     = []
+  description = "Users (e.g. `/username`) and teams (e.g. `organization/team`) allowed to push to the protected branch; actors need write access, and organization/repository admins and users with the Maintain role may still push. GitHub Free for organizations supports protected branches only on public repositories; this module defaults to private, so private repositories need a plan that supports protected branches"
+  type        = list(string)
+}
+
 variable "required_approving_review_count" {
   default     = 0
   description = "The number of approving reviews required to change code"
