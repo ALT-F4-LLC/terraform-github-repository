@@ -13,7 +13,7 @@ resource "github_repository" "self" {
   allow_rebase_merge     = var.allow_rebase_merge
   allow_squash_merge     = var.allow_squash_merge
   auto_init              = true
-  delete_branch_on_merge = true
+  delete_branch_on_merge = var.delete_branch_on_merge
   description            = var.description
   gitignore_template     = var.gitignore_template
   has_discussions        = var.has_discussions

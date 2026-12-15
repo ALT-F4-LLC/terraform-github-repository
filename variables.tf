@@ -28,6 +28,12 @@ variable "archived" {
   type        = bool
 }
 
+variable "delete_branch_on_merge" {
+  default     = true
+  description = "Whether to automatically delete the head branch after a pull request is merged"
+  type        = bool
+}
+
 variable "description" {
   description = "The description of the repository"
   type        = string
