@@ -41,6 +41,10 @@ resource "github_repository" "self" {
       }
     }
   }
+
+  lifecycle {
+    ignore_changes = [template]
+  }
 }
 
 resource "github_branch_protection" "self" {
